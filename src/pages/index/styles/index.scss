@@ -1,0 +1,114 @@
+.viewport {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+
+  .map {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 0;
+  }
+
+  // 开始接单
+  .start-take-order {
+    width: 86%;
+    position: absolute;
+    left: 7%;
+    bottom: 40rpx;
+    z-index: 9;
+    padding: 40rpx;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 20rpx;
+    text-align: center;
+    .title {
+      font-size: 32rpx;
+      font-weight: bold;
+    }
+    .count-up {
+      font-size: 36rpx;
+      margin: 30rpx 0;
+    }
+  }
+  // 订单弹窗，用于司机抢单
+  .order-slide-enter-active,
+  .order-slide-leave-active {
+    transition: all 0.28s cubic-bezier(0.24, 0.8, 0.32, 1);
+  }
+
+  .order-slide-enter-from,
+  .order-slide-leave-to {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  .order-slide-enter-to,
+  .order-slide-leave-from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .rob-order {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 86%;
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 40rpx;
+    color: #333;
+    .start,
+    .end {
+      font-size: 32rpx;
+      margin-bottom: 20rpx;
+      line-height: 46rpx;
+      .key {
+        font-weight: bold;
+      }
+      .address {
+        color: #333;
+      }
+    }
+    .order-info {
+      .table-row {
+        &:last-child {
+          border-bottom: 1rpx solid #ddd;
+        }
+        .key,
+        .value {
+          width: 50%;
+          display: inline-block;
+          padding: 20rpx 0;
+          text-align: center;
+        }
+        .key {
+          font-weight: bold;
+          border-top: 1rpx solid #ddd;
+          border-right: 1rpx solid #ddd;
+          border-left: 1rpx solid #ddd;
+        }
+        .value {
+          border-top: 1rpx solid #ddd;
+          border-right: 1px solid #ddd;
+        }
+      }
+    }
+    .count-down {
+      padding: 60rpx 0;
+      margin-left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      font-size: 36rpx;
+      color: #333;
+    }
+    .button-group {
+      display: flex;
+      gap: 40rpx;
+      :deep(.btn-cancel) {
+        flex: 1;
+      }
+      :deep(.btn-rob) {
+        flex: 1;
+      }
+    }
+  }
+}

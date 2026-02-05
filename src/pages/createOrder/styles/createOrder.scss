@@ -1,0 +1,121 @@
+.viewport {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  // 自定义导航栏样式
+  /*.top-bar {
+    width: 100%;
+    background-color: #ffffff;
+    box-sizing: content-box;
+    height: 88rpx;
+    line-height: 88rpx;
+    position: relative;
+    .icon-return {
+      font-size: 32rpx;
+      display: inline-block;
+      position: absolute;
+      left: 0;
+      padding: 0 14rpx;
+      font-weight: bold;
+    }
+    .title {
+      font-size: 26rpx;
+      display: inline-block;
+      color: #333;
+      width: 100%;
+      text-align: center;
+    }
+  }*/
+  .map {
+    width: 100%;
+    height: 100%;
+  }
+  .arrived {
+    position: absolute;
+    bottom: calc(20rpx + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    width: 86%;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 16rpx;
+    padding: 40rpx;
+    .row-1,
+    .row-2 {
+      display: flex;
+      justify-content: space-between;
+      font-size: 32rpx;
+      margin-bottom: 40rpx;
+      color: #333;
+    }
+    .row-1 {
+      .icon-kaishi {
+        color: #93da5f;
+        margin-right: 10rpx;
+      }
+    }
+    .row-2 {
+      .end {
+        flex: 1;
+        padding-right: 30rpx;
+      }
+      .icon-kaishi {
+        color: #93da5f;
+        margin-right: 10rpx;
+      }
+      .icon-base-place {
+        display: inline-block;
+        font-size: 56rpx;
+        margin-right: 20rpx;
+        color: #666;
+      }
+      .icon-dianhua {
+        display: inline-block;
+        font-size: 52rpx;
+        color: #666;
+      }
+    }
+  }
+}
+.popup-content {
+  padding: 40rpx;
+  .title {
+    text-align: center;
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #333;
+  }
+
+  .container {
+    .inner {
+      :deep(.tolls),
+      :deep(.park-fee),
+      :deep(.other-fee) {
+        position: relative;
+        background-color: #f7f7f7;
+        border-radius: 8rpx;
+        padding: 0 60rpx 0 30rpx !important;
+      }
+      :deep(.tolls)::after,
+      :deep(.park-fee)::after,
+      :deep(.other-fee)::after {
+        content: '￥';
+        position: absolute;
+        right: 20rpx;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+    }
+  }
+  .btn-group {
+    display: flex;
+    flex-direction: row;
+    gap: 40rpx;
+    margin-top: 40rpx;
+    :deep(.btn-back) {
+      flex: 1;
+    }
+    :deep(.btn-complete) {
+      flex: 1;
+    }
+  }
+}

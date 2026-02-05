@@ -1,0 +1,99 @@
+{
+  // 组件自动导入
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      // uview 组件库 $1 是捕获组，表示正则(.*)匹配到的内容
+      "^u-(.*)": "uview-pro/components/u-$1/u-$1.vue"
+      // 以 Xtx 开头的组件，在 components 目录中查找
+      // "^Xtx(.*)": "@/components/Xtx$1.vue"
+    }
+  },
+  "pages": [
+    //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTextStyle": "white",
+        "navigationBarTitleText": "首页"
+      }
+    },
+    {
+      "path": "pages/userCenter/userCenter",
+      "style": {
+        "navigationBarTitleText": "个人中心"
+      }
+    },
+    {
+      "path": "pages/orderDetail/orderDetail",
+      "style": {
+        "navigationBarTitleText": "订单详情"
+      }
+    },
+    {
+      "path": "pages/orderList/orderList",
+      "style": {
+        "navigationBarTitleText": "订单列表"
+      }
+    },
+    {
+      "path": "pages/login/login",
+      "style": {
+        "navigationBarTitleText": "登录"
+      }
+    },
+    {
+      "path": "pages/idVerify/idVerify",
+      "style": {
+        "navigationBarTitleText": "身份验证"
+      }
+    },
+    {
+      "path": "pages/faceRecognition/faceRecognition",
+      "style": {
+        "navigationBarTitleText": "人脸识别"
+      }
+    },
+    {
+      "path": "pages/createOrder/createOrder",
+      "style": {
+        "navigationBarTitleText": "确认下单"
+      }
+    },
+    {
+      "path": "pages/uploadCarInfo/uploadCarInfo",
+      "style": {
+        "navigationBarTitleText": "上传车辆信息",
+        "navigationStyle": "custom",
+        "navigationBarTextStyle": "white"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "uni-app",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#F7F7F7"
+  },
+  "tabBar": {
+    "color": "#333",
+    "selectedColor": "#0163FF",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "text": "首页",
+        "pagePath": "pages/index/index",
+        "iconPath": "static/tabbar/home-fill1.png",
+        "selectedIconPath": "static/tabbar/home-fill2.png"
+      },
+      {
+        "text": "个人中心",
+        "pagePath": "pages/userCenter/userCenter",
+        "iconPath": "static/tabbar/gerenzhongxin1.png",
+        "selectedIconPath": "static/tabbar/gerenzhongxin2.png"
+      }
+    ]
+  }
+}

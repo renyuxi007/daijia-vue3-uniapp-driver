@@ -1,0 +1,59 @@
+.viewport {
+  padding: 20rpx 20rpx 0;
+  background-color: #f7f7f7;
+  .container {
+    background-color: #fff;
+    border-radius: 8rpx;
+    .inner {
+      margin-left: 20rpx;
+      padding: 20rpx 20rpx 0;
+    }
+  }
+  .id-card-info,
+  .driver-license-info {
+    background-color: #fff;
+    padding: 0 20rpx 0;
+    border-radius: 8rpx;
+    .title {
+      margin-top: 20rpx;
+      margin-left: 20rpx;
+      padding-top: 40rpx;
+      font-size: 28rpx;
+      font-weight: bold;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      margin: 20rpx 20rpx 20rpx 40rpx;
+      box-sizing: content-box;
+      border-bottom: 1rpx solid #eee;
+      .key {
+        display: inline-block;
+        width: 163rpx;
+        padding: 20rpx 20rpx 20rpx 0;
+      }
+      .value {
+        display: inline-block;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        flex: 1;
+      }
+    }
+  }
+  .btn-group {
+    display: flex;
+    justify-content: space-between;
+    background-color: #fff;
+    padding: 80rpx 20rpx 0;
+    padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+    gap: 40rpx;
+
+    :deep(.btn-back) {
+      flex: 1;
+    }
+    :deep(.btn-submit) {
+      flex: 1;
+    }
+  }
+}

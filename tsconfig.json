@@ -1,0 +1,61 @@
+{
+  "extends": "@vue/tsconfig/tsconfig.json",
+  "compilerOptions": {
+    "verbatimModuleSyntax": true,
+    /* -----------------
+     * 类型声明
+     * ----------------- */
+    "types": [
+      "@dcloudio/types", // uni-app API 类型支持
+      "miniprogram-api-typings", // 微信小程序 API 类型支持
+      "@uni-helper/uni-app-types", // uni-app 组件支持
+      //"@uni-helper/uni-ui-types" // uni-ui 组件支持
+      "uview-pro/types"
+    ],
+    /* -----------------
+     * 基础配置
+     * ----------------- */
+    "target": "ESNext",
+    "useDefineForClassFields": true,
+    "module": "ESNext",
+    /* -----------------
+     * 模块解析
+     * moduleResolution: "bundler",  // bundler | node
+     * 1. 这是 Vue 官方 tsconfig 默认推荐的设置，用于 Vite 构建（依赖 ES 模块解析）。
+     * 2. 但是 TypeScript 自身在 IDE / eslint / tsserver 中，有时 无法正确解析 node_modules 中的 CommonJS 或 ESM 包（比如 pinia）。
+     * 3. 所以在 IDE 或 ESLint 报 “Cannot find module 'pinia'” 是正常的。
+     * ----------------- */
+    "moduleResolution": "bundler",
+    "lib": ["ESNext", "DOM"],
+    "strict": true,
+    "sourceMap": true,
+    /* -----------------
+     * 路径与模块支持
+     * ----------------- */
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+
+    /* -----------------
+     * Vue + TS 支持
+     * ----------------- */
+    "jsx": "preserve",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+
+    /* -----------------
+     * 性能与构建
+     * ----------------- */
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  //加入配置，将标签视为原始组件
+  "vueCompilerOptions": {
+    "plugins": ["@uni-helper/uni-app-types/volar-plugin"]
+  },
+  "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.tsx", "src/**/*.vue"],
+  "exclude": ["node_modules", "dist", "unpackage"]
+}
