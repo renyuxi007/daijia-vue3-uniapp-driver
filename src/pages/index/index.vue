@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { startServiceAPI } from '@/api/driver'
+  import { driverOfflineAPI, driverOnlineAPI } from '@/api/driver'
   import { updateDriverLocationAPI } from '@/api/location'
   import { robNewOrderAPI, searchDriverCurrentOrderAPI } from '@/api/order'
   import { useCountDown } from '@/composables/useCountDown'
@@ -76,38 +76,6 @@
   // 📌 腾讯地图路线规划
   const polyline = ref<any[]>([])
 
-  // 📌 订单队列机制
-  const orderQueue = ref<NewOrderData[]>([])
-  const currentOrder = ref<NewOrderData | null>(null)
-  const isShowingOrder = ref(false)
-  const isManualClose = ref(false)
-  // 弹队列中的下一单
-  const showNextOrder = () => {
-    if (isShowingOrder.value) return // 正在显示，不要重复显示
-    if (orderQueue.value.length === 0) return // 队列空不处理
-    currentOrder.value = orderQueue.value.shift()! // 取出第一单
-    isShowingOrder.value = true
-    // 每个订单都有自己独立的倒计时
-    startCountDown()
-  }
-  // 关闭当前订单弹窗：手动关闭，倒计时自动关闭
-  const closeOrderPopup = (manual = false) => {
-    if (manual) {
-      isManualClose.value = true // 标记这一次是人为取消
-    }
-    // 1. 关闭弹窗
-    isShowingOrder.value = false
-    currentOrder.value = null
-    // 2. 清理倒计时（⚠一定要做）
-    resetCountDown()
-    // 3. 延迟显示下一单（防动画冲突）
-    setTimeout(() => {
-      // 若是用户主动取消，下一次弹窗由队列逻辑控制
-      isManualClose.value = false
-      showNextOrder()
-    }, 500)
-  }
-
   // 📌按钮状态 1：开始接单，-1：取消订单
   const btnStatus = ref(1)
   let uploadTimer: ReturnType<typeof setInterval> | null = null
@@ -167,7 +135,7 @@
       try {
         console.log('进入开始接单逻辑~~~')
         // 1.开启司机接单状态
-        await startServiceAPI()
+        // await driverOnlineAPI()
         // 2.实时上传司机位置
         startUploadLocation()
       } catch (err) {
