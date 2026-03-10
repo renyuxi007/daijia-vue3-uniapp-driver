@@ -1,6 +1,7 @@
 import type {
   DriverAuthInfo,
   DriverFaceModelForm,
+  DriverOfflineForm,
   DriverOnlineForm,
   LoginResult,
   TokenResult,

@@ -230,3 +230,53 @@ export interface DriverArriveForm {
   orderId: string
   driverId: number
 }
+
+export interface AssignedOrderVo {
+  /** 订单ID */
+  orderId: string
+
+  /** 订单编号 */
+  orderNo: string
+
+  /** 起始地点 */
+  startLocation: string
+
+  /** 起始地点经度 */
+  startPointLongitude: number
+
+  /** 起始地点纬度 */
+  startPointLatitude: number
+
+  /** 结束地点 */
+  endLocation: string
+
+  /** 结束地点经度 */
+  endPointLongitude: number
+
+  /** 结束地点纬度 */
+  endPointLatitude: number
+
+  /** 预估订单金额 */
+  expectAmount: number
+
+  /** 预估里程 */
+  expectDistance: number
+
+  /** 预估时间（分钟） */
+  duration: number
+
+  /** 顾客好处费 */
+  favourFee: number
+
+  /** 创建时间 */
+  createTime: string
+
+  /** 客户ID */
+  customerId: string
+
+  /** 订单状态 */
+  status: number
+
+  /** 距离客人距离 */
+  distance: number
+}

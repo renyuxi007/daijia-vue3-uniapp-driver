@@ -11,7 +11,8 @@ import type {
   GetPickupInfoForm,
   PickupInfoVo,
   DriverArriveForm,
-  DriverOrderDetail
+  DriverOrderDetail,
+  AssignedOrderVo
 } from '@/types/order'
 import type { OrderStatus } from '@/types/runtime/order'
 import { http } from '@/utils/http'
@@ -184,5 +185,29 @@ export const getOrderDetailAPI = (orderId: number) => {
   return http<DriverOrderDetail>({
     url: `/order/getOrderDetail/${orderId}`,
     method: 'GET'
+  })
+}
+
+// 获取派单信息
+export const getAssignedOrderAPI = () => {
+  return http<AssignedOrderVo>({
+    url: '/order/getAssignedOrder',
+    method: 'GET'
+  })
+}
+
+// 司机接单
+export const acceptAssignedOrderAPI = (orderId: number) => {
+  return http<boolean>({
+    url: `/order/acceptAssignedOrder/${orderId}`,
+    method: 'POST'
+  })
+}
+
+// 司机拒单
+export const rejectOrderAPI = (orderId: number) => {
+  return http<boolean>({
+    url: `/order/rejectOrder/${orderId}`,
+    method: 'POST'
   })
 }
