@@ -1,4 +1,4 @@
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 
 export function useCountUp(initialSeconds = 0, autoStart = true) {
   const seconds = ref(initialSeconds)
@@ -27,7 +27,7 @@ export function useCountUp(initialSeconds = 0, autoStart = true) {
 
   const resetCountUp = () => {
     pauseCountUp()
-    seconds.value = initialSeconds
+    seconds.value = 0
   }
 
   onMounted(() => {

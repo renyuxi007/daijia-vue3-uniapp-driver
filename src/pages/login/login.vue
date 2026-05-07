@@ -1,225 +1,229 @@
 <script setup lang="ts">
-  import { ref } from 'vue'
-  import { onLoad } from '@dcloudio/uni-app'
-  import { getDriverLoginInfoAPI, getLoginAPI } from '@/api/driver'
-  import { useDriverStore } from '@/stores'
-  import type { LoginResult } from '@/types/driver'
+import { getDriverLoginInfoAPI, getLoginAPI } from '@/api/driver'
+import { useDriverStore } from '@/stores'
+import type { LoginResult } from '@/types/driver'
+import { onLoad } from '@dcloudio/uni-app'
+import { ref } from 'vue'
 
-  // 登录类型标签
-  const loginTabs = ref([
-    { name: '微信登录' },
-    { name: '验证码登录' },
-    { name: '账号登录' }
-  ])
+// 登录类型标签
+const loginTabs = ref([{ name: '微信登录' }, { name: '验证码登录' }, { name: '账号登录' }])
 
-  const currentLoginType = ref(0)
-  const loading = ref(false)
-  const agreed = ref(false)
-  const countdown = ref(0)
+const currentLoginType = ref(0)
+const loading = ref(false)
+const agreed = ref(false)
+const countdown = ref(0)
 
-  // 账号密码表单
-  const accountForm = ref({
-    username: '',
-    password: ''
-  })
+// 账号密码表单
+const accountForm = ref({
+  username: '',
+  password: '',
+})
 
-  // 手机验证码表单
-  const phoneForm = ref({
-    phone: '',
-    code: ''
-  })
+// 手机验证码表单
+const phoneForm = ref({
+  phone: '',
+  code: '',
+})
 
-  // 切换登录方式
-  const handleLoginTypeChange = (index: number) => {
-    currentLoginType.value = index
-  }
+// 切换登录方式
+const handleLoginTypeChange = (index: number) => {
+  currentLoginType.value = index
+}
 
-  // 账号密码登录
-  const handleAccountLogin = () => {
-    if (!agreed.value) {
-      uni.showToast({
-        title: '请先同意用户协议和隐私政策',
-        icon: 'none'
-      })
-      return
-    }
-
-    if (!accountForm.value.username || !accountForm.value.password) {
-      uni.showToast({
-        title: '请输入账号和密码',
-        icon: 'none'
-      })
-      return
-    }
-
-    loading.value = true
-    // TODO: 调用登录接口
-    setTimeout(() => {
-      loading.value = false
-      uni.showToast({
-        title: '登录成功',
-        icon: 'success'
-      })
-      // 跳转到首页
-      uni.switchTab({
-        url: '/pages/index/index'
-      })
-    }, 1500)
-  }
-
-  // 手机验证码登录
-  const handlePhoneLogin = () => {
-    if (!agreed.value) {
-      uni.showToast({
-        title: '请先同意用户协议和隐私政策',
-        icon: 'none'
-      })
-      return
-    }
-
-    const phoneReg = /^1[3-9]\d{9}$/
-    if (!phoneReg.test(phoneForm.value.phone)) {
-      uni.showToast({
-        title: '请输入正确的手机号',
-        icon: 'none'
-      })
-      return
-    }
-
-    if (!phoneForm.value.code) {
-      uni.showToast({
-        title: '请输入验证码',
-        icon: 'none'
-      })
-      return
-    }
-
-    loading.value = true
-    // TODO: 调用登录接口
-    setTimeout(() => {
-      loading.value = false
-      uni.showToast({
-        title: '登录成功',
-        icon: 'success'
-      })
-      uni.switchTab({
-        url: '/pages/index/index'
-      })
-    }, 1500)
-  }
-
-  // 发送验证码
-  const handleSendCode = () => {
-    const phoneReg = /^1[3-9]\d{9}$/
-    if (!phoneReg.test(phoneForm.value.phone)) {
-      uni.showToast({
-        title: '请输入正确的手机号',
-        icon: 'none'
-      })
-      return
-    }
-
-    // TODO: 调用发送验证码接口
-    countdown.value = 60
-    const timer = setInterval(() => {
-      countdown.value--
-      if (countdown.value <= 0) {
-        clearInterval(timer)
-      }
-    }, 1000)
-
+// 账号密码登录
+const handleAccountLogin = () => {
+  if (!agreed.value) {
     uni.showToast({
-      title: '验证码已发送',
-      icon: 'success'
+      title: '请先同意用户协议和隐私政策',
+      icon: 'none',
     })
+    return
   }
 
-  const driverInfo = ref<LoginResult>({})
-  // 微信一键登录
-  const handleWechatLogin = () => {
-    if (!agreed.value) {
-      uni.showToast({
-        title: '请先同意用户协议和隐私政策',
-        icon: 'none'
-      })
-      return
+  if (!accountForm.value.username || !accountForm.value.password) {
+    uni.showToast({
+      title: '请输入账号和密码',
+      icon: 'none',
+    })
+    return
+  }
+
+  loading.value = true
+  // TODO: 调用登录接口
+  setTimeout(() => {
+    loading.value = false
+    uni.showToast({
+      title: '登录成功',
+      icon: 'success',
+    })
+    // 跳转到首页
+    uni.switchTab({
+      url: '/pages/index/index',
+    })
+  }, 1500)
+}
+
+// 手机验证码登录
+const handlePhoneLogin = () => {
+  if (!agreed.value) {
+    uni.showToast({
+      title: '请先同意用户协议和隐私政策',
+      icon: 'none',
+    })
+    return
+  }
+
+  const phoneReg = /^1[3-9]\d{9}$/
+  if (!phoneReg.test(phoneForm.value.phone)) {
+    uni.showToast({
+      title: '请输入正确的手机号',
+      icon: 'none',
+    })
+    return
+  }
+
+  if (!phoneForm.value.code) {
+    uni.showToast({
+      title: '请输入验证码',
+      icon: 'none',
+    })
+    return
+  }
+
+  loading.value = true
+  // TODO: 调用登录接口
+  setTimeout(() => {
+    loading.value = false
+    uni.showToast({
+      title: '登录成功',
+      icon: 'success',
+    })
+    uni.switchTab({
+      url: '/pages/index/index',
+    })
+  }, 1500)
+}
+
+// 发送验证码
+const handleSendCode = () => {
+  const phoneReg = /^1[3-9]\d{9}$/
+  if (!phoneReg.test(phoneForm.value.phone)) {
+    uni.showToast({
+      title: '请输入正确的手机号',
+      icon: 'none',
+    })
+    return
+  }
+
+  // TODO: 调用发送验证码接口
+  countdown.value = 60
+  const timer = setInterval(() => {
+    countdown.value--
+    if (countdown.value <= 0) {
+      clearInterval(timer)
     }
-    loading.value = true
-    // TODO: 调用微信登录接口
-    // #ifdef MP-WEIXIN
-    uni.login({
-      provider: 'weixin',
-      success: async res => {
-        try {
-          // TODO: 将code发送到后端换取token
-          console.log('微信登录成功', res)
-          const driverStore = useDriverStore()
-          const { data } = await getLoginAPI(res.code)
-          // 查看登录结果信息
-          console.log('登录结果', data)
-          driverStore.setTokenOnly(data)
-          const loginInfo = await getDriverLoginInfoAPI()
-          // 查看登录的用户信息
-          console.log('乘客登录信息', loginInfo)
-          driverStore.setProfile(loginInfo.data)
-          loading.value = false
-          await uni.showToast({
-            title: '登录成功',
-            icon: 'success'
-          })
-          setTimeout(() => {
-            uni.switchTab({
-              url: '/pages/userCenter/userCenter'
-            })
-          }, 1000)
-        } catch (err) {
-          console.log(err)
-          loading.value = false
-        }
-      },
-      fail: err => {
-        console.error('微信登录失败', err)
+  }, 1000)
+
+  uni.showToast({
+    title: '验证码已发送',
+    icon: 'success',
+  })
+}
+
+const driverInfo = ref<LoginResult>({})
+// 微信一键登录
+const handleWechatLogin = () => {
+  if (!agreed.value) {
+    uni.showToast({
+      title: '请先同意用户协议和隐私政策',
+      icon: 'none',
+    })
+    return
+  }
+  loading.value = true
+  // 调用微信登录接口
+  // #ifdef MP-WEIXIN
+  uni.login({
+    provider: 'weixin',
+    success: async res => {
+      try {
+        // 将code发送到后端换取token
+        console.log('微信登录成功', res)
+        const driverStore = useDriverStore()
+        const { data } = await getLoginAPI(res.code)
+        // 查看登录结果信息
+        console.log('登录结果', data)
+        driverStore.setTokenOnly(data)
+        const loginInfo = await getDriverLoginInfoAPI()
+        // 查看登录的用户信息
+        console.log('乘客登录信息', loginInfo)
+        driverStore.setProfile(loginInfo.data)
         loading.value = false
-        uni.showToast({
-          title: '登录失败',
-          icon: 'none'
+        await uni.showToast({
+          title: '登录成功',
+          icon: 'success',
         })
+        setTimeout(() => {
+          const pages = getCurrentPages()
+          if (pages.length > 1) {
+            // 跳转到上一页
+            uni.navigateBack({
+              delta: 1,
+            })
+          } else {
+            uni.switchTab({
+              url: '/pages/index/index',
+            })
+          }
+        }, 1000)
+      } catch (err) {
+        console.log(err)
+        loading.value = false
       }
-    })
-    // #endif
-
-    // #ifndef MP-WEIXIN
-    setTimeout(() => {
+    },
+    fail: err => {
+      console.error('微信登录失败', err)
       loading.value = false
       uni.showToast({
-        title: '仅支持微信小程序',
-        icon: 'none'
+        title: '登录失败',
+        icon: 'none',
       })
-    }, 1000)
-    // #endif
-  }
-
-  // 忘记密码
-  const handleForgotPassword = () => {
-    uni.showToast({
-      title: '请联系客服重置密码',
-      icon: 'none'
-    })
-  }
-
-  // 协议跳转
-  const handleProtocol = (type: string) => {
-    uni.navigateTo({
-      url: `/pages/protocol/protocol?type=${type}`
-    })
-  }
-
-  const handleChecked = () => {
-    agreed.value = !agreed.value
-  }
-  onLoad(() => {
-    console.log('登录页面加载')
+    },
   })
+  // #endif
+
+  // #ifndef MP-WEIXIN
+  setTimeout(() => {
+    loading.value = false
+    uni.showToast({
+      title: '仅支持微信小程序',
+      icon: 'none',
+    })
+  }, 1000)
+  // #endif
+}
+
+// 忘记密码
+const handleForgotPassword = () => {
+  uni.showToast({
+    title: '请联系客服重置密码',
+    icon: 'none',
+  })
+}
+
+// 协议跳转
+const handleProtocol = (type: string) => {
+  uni.navigateTo({
+    url: `/pages/protocol/protocol?type=${type}`,
+  })
+}
+
+const handleChecked = () => {
+  agreed.value = !agreed.value
+}
+onLoad(() => {
+  console.log('登录页面加载')
+})
 </script>
 
 <template>
@@ -252,12 +256,7 @@
         <text>点击按钮，使用微信账号快速登录</text>
       </view>
       <view class="submit-btn">
-        <u-button
-          type="primary"
-          :loading="loading"
-          @click="handleWechatLogin"
-          color="#09bb07"
-        >
+        <u-button type="primary" :loading="loading" @click="handleWechatLogin" color="#09bb07">
           微信一键登录
         </u-button>
       </view>
@@ -296,12 +295,7 @@
         </u-button>
       </view>
       <view class="submit-btn">
-        <u-button
-          type="primary"
-          :loading="loading"
-          @click="handlePhoneLogin"
-          color="#ff6700"
-        >
+        <u-button type="primary" :loading="loading" @click="handlePhoneLogin" color="#ff6700">
           登录
         </u-button>
       </view>
@@ -334,12 +328,7 @@
         <text @click="handleForgotPassword">忘记密码？</text>
       </view>
       <view class="submit-btn">
-        <u-button
-          type="primary"
-          :loading="loading"
-          @click="handleAccountLogin"
-          color="#ff6700"
-        >
+        <u-button type="primary" :loading="loading" @click="handleAccountLogin" color="#ff6700">
           登录
         </u-button>
       </view>
@@ -347,125 +336,118 @@
 
     <!-- 协议提示 -->
     <view class="agreement">
-      <u-checkbox
-        v-model="agreed"
-        activeColor="#0163FF"
-        :plain="true"
-        size="24"
-      ></u-checkbox>
+      <u-checkbox v-model="agreed" activeColor="#0163FF" :plain="true" size="24"></u-checkbox>
       <text class="agreement-text">
         <text @tap="handleChecked">我已阅读并同意</text>
         <text class="link" @click="handleProtocol('user')">《用户协议》</text>
         和
-        <text class="link" @click="handleProtocol('privacy')">
-          《隐私政策》
-        </text>
+        <text class="link" @click="handleProtocol('privacy')">《隐私政策》</text>
       </text>
     </view>
   </view>
 </template>
 
 <style lang="scss" scoped>
-  .login-container {
-    min-height: 100vh;
-    background: linear-gradient(to bottom, #fff 0%, #f5f5f5 100%);
-    padding: 60rpx 40rpx;
+.login-container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #fff 0%, #f5f5f5 100%);
+  padding: 60rpx 40rpx;
 
-    .logo-section {
+  .logo-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 60rpx;
+
+    .logo {
+      width: 160rpx;
+      height: 160rpx;
+      border-radius: 20rpx;
+      margin-bottom: 20rpx;
+    }
+
+    .app-name {
+      font-size: 36rpx;
+      font-weight: bold;
+      color: #333;
+    }
+  }
+
+  .login-tabs {
+    margin-bottom: 40rpx;
+  }
+
+  .form-container {
+    .input-item {
+      margin-bottom: 30rpx;
+
+      &.code-input {
+        display: flex;
+        align-items: center;
+        gap: 20rpx;
+
+        .code-btn {
+          flex-shrink: 0;
+          width: 180rpx;
+          height: 50px;
+        }
+      }
+    }
+
+    .forgot-password {
+      text-align: right;
+      margin-bottom: 40rpx;
+
+      text {
+        font-size: 28rpx;
+        color: #0163ff;
+      }
+    }
+
+    .submit-btn {
+      margin-top: 40rpx;
+    }
+
+    &.wechat-login {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-bottom: 60rpx;
+      padding-top: 60rpx;
 
-      .logo {
-        width: 160rpx;
-        height: 160rpx;
-        border-radius: 20rpx;
-        margin-bottom: 20rpx;
-      }
-
-      .app-name {
-        font-size: 36rpx;
-        font-weight: bold;
-        color: #333;
-      }
-    }
-
-    .login-tabs {
-      margin-bottom: 40rpx;
-    }
-
-    .form-container {
-      .input-item {
-        margin-bottom: 30rpx;
-
-        &.code-input {
-          display: flex;
-          align-items: center;
-          gap: 20rpx;
-
-          .code-btn {
-            flex-shrink: 0;
-            width: 180rpx;
-            height: 50px;
-          }
-        }
-      }
-
-      .forgot-password {
-        text-align: right;
+      .wechat-icon {
         margin-bottom: 40rpx;
+      }
+
+      .wechat-tip {
+        margin-bottom: 60rpx;
 
         text {
-          font-size: 28rpx;
-          color: #0163ff;
+          font-size: 26rpx;
+          color: #999;
         }
       }
 
       .submit-btn {
-        margin-top: 40rpx;
-      }
-
-      &.wechat-login {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding-top: 60rpx;
-
-        .wechat-icon {
-          margin-bottom: 40rpx;
-        }
-
-        .wechat-tip {
-          margin-bottom: 60rpx;
-
-          text {
-            font-size: 26rpx;
-            color: #999;
-          }
-        }
-
-        .submit-btn {
-          width: 100%;
-        }
-      }
-    }
-
-    .agreement {
-      display: flex;
-      align-items: center;
-      justify-content: start;
-      margin-top: 40rpx;
-
-      .agreement-text {
-        font-size: 24rpx;
-        color: #999;
-        margin-left: -22rpx;
-
-        .link {
-          color: #0163ff;
-        }
+        width: 100%;
       }
     }
   }
+
+  .agreement {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    margin-top: 40rpx;
+
+    .agreement-text {
+      font-size: 24rpx;
+      color: #999;
+      margin-left: -22rpx;
+
+      .link {
+        color: #0163ff;
+      }
+    }
+  }
+}
 </style>

@@ -1,6 +1,6 @@
+import uViewPro from 'uview-pro'
 import { createSSRApp } from 'vue'
 import App from './App.vue'
-import uViewPro from 'uview-pro'
 import pinia from './stores'
 
 export function createApp() {

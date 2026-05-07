@@ -1,8 +1,4 @@
-import type {
-  AssignedOrderVo,
-  CurrentOrderInfo,
-  NewOrderData
-} from '@/types/order'
+import type { AssignedOrderVo, CurrentOrderInfo } from '@/types/order'
 import { createSecureStorage } from '@/utils/persistStorage'
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
@@ -32,12 +28,12 @@ export const useOrderStore = defineStore(
       currentOrderInfo,
       setOrderData,
       setCurrentOrderInfo,
-      setCurrentOrderStatus
+      setCurrentOrderStatus,
     }
   },
   {
     persist: {
-      storage: createSecureStorage(EXPIRE_TIME)
-    }
-  }
+      storage: createSecureStorage(EXPIRE_TIME),
+    },
+  },
 )

@@ -1,20 +1,19 @@
 import type {
-  NewOrderData,
-  CurrentOrderInfo,
-  OrderInfo,
-  DrivingLine,
+  AssignedOrderVo,
   CalculateDrivingLineForm,
-  UpdateOrderCartForm,
-  StartDriveForm,
-  OrderFeeForm,
-  PageVo,
-  GetPickupInfoForm,
-  PickupInfoVo,
-  DriverArriveForm,
+  CurrentOrderInfo,
   DriverOrderDetail,
-  AssignedOrderVo
+  DrivingLine,
+  GetPickupInfoForm,
+  NewOrderData,
+  Order,
+  OrderFeeForm,
+  OrderInfo,
+  PageVo,
+  PickupInfoVo,
+  StartDriveForm,
+  UpdateOrderCartForm,
 } from '@/types/order'
-import type { OrderStatus } from '@/types/runtime/order'
 import { http } from '@/utils/http'
 
 /**
@@ -25,7 +24,7 @@ import { http } from '@/utils/http'
 export const getOrderStatusAPI = (orderId: string) => {
   return http<number>({
     method: 'GET',
-    url: `/order/getOrderStatus/${orderId}`
+    url: `/order/getOrderStatus/${orderId}`,
   })
 }
 
@@ -36,7 +35,7 @@ export const getOrderStatusAPI = (orderId: string) => {
 export const findNewOrderQueueDataAPI = () => {
   return http<NewOrderData[]>({
     method: 'GET',
-    url: '/order/findNewOrderQueueData'
+    url: '/order/findNewOrderQueueData',
   })
 }
 
@@ -48,7 +47,7 @@ export const findNewOrderQueueDataAPI = () => {
 export const robNewOrderAPI = (orderId: string) => {
   return http<boolean>({
     method: 'GET',
-    url: `/order/robNewOrder/${orderId}`
+    url: `/order/robNewOrder/${orderId}`,
   })
 }
 
@@ -59,14 +58,14 @@ export const robNewOrderAPI = (orderId: string) => {
 export const searchDriverCurrentOrderAPI = () => {
   return http<CurrentOrderInfo>({
     method: 'GET',
-    url: '/order/searchDriverCurrentOrder'
+    url: '/order/searchDriverCurrentOrder',
   })
 }
 export const getPickupInfoAPI = (data: GetPickupInfoForm) => {
   return http<PickupInfoVo>({
     method: 'POST',
     url: '/order/getPickupInfo',
-    data
+    data,
   })
 }
 /**
@@ -77,7 +76,7 @@ export const getPickupInfoAPI = (data: GetPickupInfoForm) => {
 export const getOrderInfoAPI = (orderId: string) => {
   return http<OrderInfo>({
     method: 'GET',
-    url: `/order/getOrderInfo/${orderId}`
+    url: `/order/getOrderInfo/${orderId}`,
   })
 }
 
@@ -90,7 +89,7 @@ export const calculateDrivingLineAPI = (data: CalculateDrivingLineForm) => {
   return http<DrivingLine>({
     method: 'POST',
     url: '/order/calculateDrivingLine',
-    data
+    data,
   })
 }
 
@@ -102,7 +101,7 @@ export const calculateDrivingLineAPI = (data: CalculateDrivingLineForm) => {
 export const driverArriveStartLocationAPI = (orderId: string) => {
   return http<boolean>({
     method: 'GET',
-    url: `/order/driverArriveStartLocation/${orderId}`
+    url: `/order/driverArriveStartLocation/${orderId}`,
   })
 }
 
@@ -115,7 +114,7 @@ export const updateOrderCartAPI = (data: UpdateOrderCartForm) => {
   return http<boolean>({
     method: 'POST',
     url: '/order/updateOrderCart',
-    data
+    data,
   })
 }
 
@@ -128,7 +127,7 @@ export const startDriveAPI = (data: StartDriveForm) => {
   return http<boolean>({
     method: 'POST',
     url: '/order/startDrive',
-    data
+    data,
   })
 }
 
@@ -141,7 +140,7 @@ export const endDriveAPI = (data: OrderFeeForm) => {
   return http<boolean>({
     method: 'POST',
     url: '/order/endDrive',
-    data
+    data,
   })
 }
 
@@ -150,10 +149,10 @@ export const endDriveAPI = (data: OrderFeeForm) => {
  * @param orderId
  * @returns
  */
-export const sendOrderBillInfoAPI = (orderId: number) => {
+export const sendOrderBillInfoAPI = (orderId: string) => {
   return http<boolean>({
     method: 'GET',
-    url: `/order/sendOrderBillInfo/${orderId}`
+    url: `/order/sendOrderBillInfo/${orderId}`,
   })
 }
 
@@ -164,27 +163,24 @@ export const sendOrderBillInfoAPI = (orderId: number) => {
  * @returns
  */
 export const findDriverOrderPageAPI = (page: number, limit: number) => {
-  return http<PageVo<OrderInfo>>({
+  return http<PageVo<Order>>({
     method: 'GET',
-    url: `/order/findDriverOrderPage/${page}/${limit}`
+    url: `/order/findDriverOrderPage/${page}/${limit}`,
   })
 }
 
-export const changeOrderStatusAPI = (params: {
-  orderId: number
-  orderStatus: string
-}) => {
+export const changeOrderStatusAPI = (params: { orderId: string; orderStatus: string }) => {
   return http<boolean>({
     url: '/order/changeOrderStatus',
     method: 'POST',
-    params
+    params,
   })
 }
 
-export const getOrderDetailAPI = (orderId: number) => {
+export const getOrderDetailAPI = (orderId: string) => {
   return http<DriverOrderDetail>({
     url: `/order/getOrderDetail/${orderId}`,
-    method: 'GET'
+    method: 'GET',
   })
 }
 
@@ -192,22 +188,30 @@ export const getOrderDetailAPI = (orderId: number) => {
 export const getAssignedOrderAPI = () => {
   return http<AssignedOrderVo>({
     url: '/order/getAssignedOrder',
-    method: 'GET'
+    method: 'GET',
+  })
+}
+
+// 根据OrderId获取派单信息
+export const getAssignedOrderByIdAPI = (orderId: string) => {
+  return http<AssignedOrderVo>({
+    url: `/order/getAssignedOrderById/${orderId}`,
+    method: 'GET',
   })
 }
 
 // 司机接单
-export const acceptAssignedOrderAPI = (orderId: number) => {
+export const acceptAssignedOrderAPI = (orderId: string) => {
   return http<boolean>({
     url: `/order/acceptAssignedOrder/${orderId}`,
-    method: 'POST'
+    method: 'POST',
   })
 }
 
 // 司机拒单
-export const rejectOrderAPI = (orderId: number) => {
+export const rejectOrderAPI = (orderId: string) => {
   return http<boolean>({
     url: `/order/rejectOrder/${orderId}`,
-    method: 'POST'
+    method: 'POST',
   })
 }

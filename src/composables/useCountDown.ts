@@ -1,4 +1,4 @@
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 
 export function useCountDown(initialSeconds = 60, autoStart = false) {
   const seconds = ref(initialSeconds)
@@ -16,6 +16,11 @@ export function useCountDown(initialSeconds = 60, autoStart = false) {
     const m = String(Math.floor((seconds.value % 3600) / 60)).padStart(2, '0')
     const s = String(seconds.value % 60).padStart(2, '0')
     return `${h}:${m}:${s}`
+  })
+  // 00 格式
+  const timeStrDownShort = computed(() => {
+    const s = String(seconds.value).padStart(2, '0')
+    return s
   })
 
   const startCountDown = () => {
@@ -62,8 +67,8 @@ export function useCountDown(initialSeconds = 60, autoStart = false) {
     pauseCountDown,
     resetCountDown,
     setCountDownSeconds,
-
+    timeStrDownShort,
     // 新增
-    setCountDownOnFinish
+    setCountDownOnFinish,
   }
 }

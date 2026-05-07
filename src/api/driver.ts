@@ -5,7 +5,7 @@ import type {
   DriverOnlineForm,
   LoginResult,
   TokenResult,
-  UpdateDriverAuthInfoForm
+  UpdateDriverAuthInfoForm,
 } from '@/types/driver'
 import { http } from '@/utils/http'
 
@@ -17,7 +17,7 @@ import { http } from '@/utils/http'
 export const getLoginAPI = (code: string) => {
   return http<TokenResult>({
     method: 'GET',
-    url: `/driver/login/${code}`
+    url: `/driver/login/${code}`,
   })
 }
 
@@ -28,7 +28,7 @@ export const getLoginAPI = (code: string) => {
 export const getDriverLoginInfoAPI = () => {
   return http<LoginResult>({
     method: 'GET',
-    url: '/driver/getDriverLoginInfo'
+    url: '/driver/getDriverLoginInfo',
   })
 }
 
@@ -39,7 +39,7 @@ export const getDriverLoginInfoAPI = () => {
 export const getDriverAuthInfoAPI = () => {
   return http<DriverAuthInfo>({
     method: 'GET',
-    url: '/driver/getDriverAuthInfo'
+    url: '/driver/getDriverAuthInfo',
   })
 }
 
@@ -52,7 +52,7 @@ export const updateDriverAuthInfoAPI = (data: UpdateDriverAuthInfoForm) => {
   return http<boolean>({
     method: 'POST',
     url: '/driver/updateDriverAuthInfo',
-    data
+    data,
   })
 }
 
@@ -65,7 +65,7 @@ export const creatDriverFaceModelAPI = (data: DriverFaceModelForm) => {
   return http<boolean>({
     method: 'POST',
     url: '/driver/creatDriverFaceModel',
-    data
+    data,
   })
 }
 
@@ -76,7 +76,7 @@ export const creatDriverFaceModelAPI = (data: DriverFaceModelForm) => {
 export const isFaceRecognitionAPI = () => {
   return http<boolean>({
     method: 'GET',
-    url: '/driver/isFaceRecognition'
+    url: '/driver/isFaceRecognition',
   })
 }
 
@@ -89,7 +89,7 @@ export const verifyDriverFaceAPI = (data: DriverFaceModelForm) => {
   return http<boolean>({
     method: 'POST',
     url: '/driver/verifyDriverFace',
-    data
+    data,
   })
 }
 
@@ -104,10 +104,10 @@ export const verifyDriverFaceAPI = (data: DriverFaceModelForm) => {
 //   })
 // }
 export const driverOnlineAPI = (data: DriverOnlineForm) => {
-  return http({
+  return http<boolean>({
     method: 'POST',
     url: '/driver/online',
-    data
+    data,
   })
 }
 
@@ -122,9 +122,9 @@ export const driverOnlineAPI = (data: DriverOnlineForm) => {
 //   })
 // }
 export const driverOfflineAPI = (data: DriverOfflineForm) => {
-  return http({
+  return http<boolean>({
     method: 'POST',
     url: '/driver/offline',
-    data
+    data,
   })
 }

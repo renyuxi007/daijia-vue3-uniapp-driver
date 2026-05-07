@@ -17,9 +17,9 @@ export interface PickupInfoVo {
   customerStartLat: number
   /** 乘客终点位置描述（如：xx小区南门） */
   customerEndAddress: string
-  /** 乘客起点经度 */
+  /** 乘客终点经度 */
   customerEndLng: number
-  /** 乘客起点纬度 */
+  /** 乘客终点纬度 */
   customerEndLat: number
   /** 乘客电话 */
   customerPhone: string
@@ -41,26 +41,25 @@ export interface DrivingLineVo {
  * 对应后端 DriverOrderDetailVo
  */
 export type DriverOrderDetail = {
-  customerAvatar: string
-  customerName: string
-  phone: string
-
-  startAddress: string
-  endAddress: string
-  createTime: string
-
-  favourFee: string
-  distanceFee: string
-  waitFee: string
-  tollFee: string
-  parkingFee: string
-  otherFee: string
-  longDistanceFee: string
-  rewardFee: string
-  couponAmount: string
-
-  totalAmount: string
-  payAmount: string
+  orderNo?: string
+  status?: number
+  customerAvatar?: string
+  customerName?: string
+  phone?: string
+  startAddress?: string
+  endAddress?: string
+  createTime?: string
+  favourFee?: string
+  distanceFee?: string
+  waitFee?: string
+  tollFee?: string
+  parkingFee?: string
+  otherFee?: string
+  longDistanceFee?: string
+  rewardFee?: string
+  couponAmount?: string
+  totalAmount?: string
+  payAmount?: string
 }
 
 export interface NewOrderData {
@@ -167,6 +166,17 @@ export interface OrderInfo {
   customerInfoVo: CustomerInfo
 }
 
+//订单列表项
+interface Order {
+  id: string
+  orderNo: string
+  status: OrderStatus
+  amount: string
+  startLocation: string
+  endLocation: string
+  createTime: string
+}
+
 // 驾驶路线信息
 export interface DrivingLine {
   distance: number
@@ -202,9 +212,9 @@ export interface StartDriveForm {
 export interface OrderFeeForm {
   orderId: string
   driverId: number
-  tollFee: number
-  parkingFee: number
-  otherFee: number
+  tollFee?: number
+  parkingFee?: number
+  otherFee?: number
 }
 export function createOrderFeeForm(): OrderFeeForm {
   return {
@@ -212,17 +222,8 @@ export function createOrderFeeForm(): OrderFeeForm {
     driverId: 0,
     tollFee: null,
     parkingFee: null,
-    otherFee: null
+    otherFee: null,
   }
-}
-
-// 分页数据
-export interface PageVo<T> {
-  page: number
-  limit: number
-  pages: number
-  total: number
-  records: T[]
 }
 
 // 司机到达乘客起点函数参数
